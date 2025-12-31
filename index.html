@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Saranya 💖</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:linear-gradient(135deg,#ffd1dc,#fbc2eb);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:"Segoe UI",sans-serif;
+  overflow:hidden;
+}
+
+/* CARD */
+.card{
+  background:#fff;
+  padding:35px 30px 80px;
+  border-radius:22px;
+  width:90%;
+  max-width:460px;
+  text-align:center;
+  box-shadow:0 25px 50px rgba(0,0,0,.25);
+  animation:popIn 1.2s ease;
+  position:relative;
+}
+
+@keyframes popIn{
+  from{transform:scale(.7);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+h1{
+  color:#e75480;
+  margin-bottom:15px;
+}
+
+/* TEXT */
+p{
+  font-size:16px;
+  line-height:1.7;
+  color:#444;
+  white-space:pre-line;
+  animation:fadeSlide .8s ease;
+}
+
+@keyframes fadeSlide{
+  from{opacity:0;transform:translateY(15px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* BUTTON */
+button{
+  padding:12px 28px;
+  border:none;
+  border-radius:30px;
+  background:#e75480;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  position:absolute;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  animation:pulse 2s infinite;
+  transition:left 1.6s ease-in-out;
+}
+
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(231,84,128,.6)}
+  70%{box-shadow:0 0 0 14px rgba(231,84,128,0)}
+  100%{box-shadow:0 0 0 0 rgba(231,84,128,0)}
+}
+
+.hidden{display:none}
+
+/* HEARTS */
+.heart{
+  position:absolute;
+  font-size:22px;
+  animation:floatUp 3s ease-out forwards;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(0) scale(1);opacity:1}
+  to{transform:translateY(-180px) scale(.5);opacity:0}
+}
+
+/* FIREWORKS */
+canvas{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="card">
+  <h1>Saranya 🌸</h1>
+  <p id="text">❤️</p>
+  <button id="btn">Click 💫</button>
+</div>
+
+<script>
+let step=0;
+const text=document.getElementById("text");
+const btn=document.getElementById("btn");
+const card=document.querySelector(".card");
+
+/* HEART BURST */
+function heartBurst(){
+  for(let i=0;i<15;i++){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerText="❤️";
+    h.style.left=Math.random()*100+"%";
+    h.style.bottom="0px";
+    h.style.fontSize=18+Math.random()*18+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),3000);
+  }
+}
+heartBurst();
+
+/* SMOOTH SAFE BUTTON MOVE */
+function moveButton(){
+  const padding = 20;
+  const minX = padding;
+  const maxX = card.clientWidth - btn.offsetWidth - padding;
+  const x = minX + Math.random() * (maxX - minX);
+  btn.style.left = x + "px";
+}
+moveButton();
+setInterval(moveButton, 2200);
+
+/* CLICK STEPS */
+btn.onclick=()=>{
+  step++;
+  heartBurst();
+  moveButton();
+
+  if(step===1){
+    text.innerText="😊💖\nthank you mental";
+  }
+
+  if(step===2){
+    text.innerText=
+`Saranya,
+This year wasn’t easy for me, and there were days when I felt tired, lost, and not myself.
+In the middle of all that, you became one of the reasons I could still smile.
+
+You may not know this, but your words, your care, and just your presence meant a lot to me.
+On my bad days, when I didn’t feel okay inside, you somehow made things feel a little lighter.
+Even small conversations with you gave me comfort.
+
+I’m truly grateful for you.
+You brought happiness into my life during a time when I needed it the most.
+Thank you for being patient with me, for listening without judging,
+and for being someone who made this year better just by being there.
+
+No matter what happens next, I’ll always remember this year
+and the way you made me feel understood and valued.
+You’ll always hold a special place in my heart. 🌸`;
+  }
+
+  if(step===3){
+    text.innerText=
+"I will always be there for you at any time.\nAnd don’t worry — this mentall will disturb you again 😄";
+  }
+
+  if(step===4){
+    text.innerText="🎆 HAPPEE NEW YEAR LOOSE 🎆";
+    btn.classList.add("hidden");
+    startFireworks();
+  }
+};
+
+/* FIREWORKS */
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+function startFireworks(){
+  setInterval(()=>{
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    for(let i=0;i<40;i++){
+      ctx.fillStyle=`hsl(${Math.random()*360},100%,60%)`;
+      ctx.beginPath();
+      ctx.arc(
+        Math.random()*canvas.width,
+        Math.random()*canvas.height,
+        2+Math.random()*3,
+        0,Math.PI*2
+      );
+      ctx.fill();
+    }
+  },160);
+}
+</script>
+
+</body>
+</html>
